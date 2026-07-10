@@ -5,7 +5,7 @@
 
   **A native macOS assistant that chats like a modern LLM app *and* acts on your Mac like Siri.**
 
-  Local-first · powered by [Ollama](https://ollama.com) · no Docker · your data never leaves your machine.
+  Local-first · powered by [Ollama](https://ollama.com) ·  your data never leaves your machine.
 </div>
 
 ---
