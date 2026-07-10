@@ -1,0 +1,28 @@
+# Tests & scratch — dev-only, not shipped to GitHub
+tests/
+test_*.py
+test.rtf
+*.scratch
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Briefcase build artifacts + release outputs
+build/
+dist/
+logs/
+
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Local runtime data (never committed)
+*.db
+*.sqlite*

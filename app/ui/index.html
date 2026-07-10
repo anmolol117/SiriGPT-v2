@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Siri Agent</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="shell">
+    <aside id="sidebar">
+      <div class="side-head">
+        <img src="siri_orb_static.png" class="mark" aria-hidden="true" alt="" />
+        <span class="wordmark">Siri&nbsp;Agent</span>
+      </div>
+      <button id="newChat" class="new-chat" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+        New chat
+      </button>
+      <input id="searchChats" class="search" placeholder="Search chats" aria-label="Search chats" />
+      <ul id="threadList"></ul>
+      <button id="settingsBtn" class="side-foot" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+        Settings
+      </button>
+    </aside>
+
+    <main id="app">
+      <header id="topbar"><span id="status" class="status" role="status"></span></header>
+
+      <section id="transcript" aria-live="polite"></section>
+
+      <form id="composer" autocomplete="off">
+        <div id="modeRow" class="mode-row" hidden></div>
+        <div id="attachRow" class="attach-row" hidden></div>
+        <div class="bar">
+          <button type="button" id="plusBtn" class="icon-btn" aria-label="Add photos & files" title="Add photos & files">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+          </button>
+          <button type="button" id="modelBtn" class="model" aria-haspopup="true" aria-expanded="false">
+            <span id="modelName" class="mono">…</span>
+            <svg viewBox="0 0 12 8" class="chev" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg>
+          </button>
+          <textarea id="input" rows="1" placeholder="Message Siri Agent" aria-label="Message"></textarea>
+          <button type="button" id="micBtn" class="icon-btn" aria-label="Dictate" title="Dictate">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>
+          </button>
+          <button type="button" id="voiceBtn" class="icon-btn" aria-label="Voice summary of last answer" title="Voice summary of last answer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>
+          </button>
+          <button type="submit" id="send" class="send" aria-label="Send">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <div id="plusMenu" class="menu plus-menu" hidden>
+    <button class="menu-item" id="miAttach" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+      <span>Add photos &amp; files</span>
+    </button>
+    <button class="menu-item toggle" id="miWeb" type="button" role="switch" aria-checked="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+      <span>Web Search</span>
+    </button>
+    <button class="menu-item toggle" id="miDeep" type="button" role="switch" aria-checked="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+      <span>Deep Analysis</span>
+    </button>
+  </div>
+
+  <div id="modelMenu" class="menu" hidden>
+    <div class="menu-head">On this Mac</div>
+    <ul id="modelList"></ul>
+    <div class="menu-pull">
+      <input id="pullInput" class="mono" placeholder="pull a model, e.g. llama3.1:8b" />
+      <button id="pullBtn" type="button">Pull</button>
+    </div>
+    <div class="menu-head cloud-head">Ollama Cloud <span class="cloud-tag">opt-in · leaves your Mac · needs internet</span></div>
+    <ul id="cloudList"></ul>
+    <div class="menu-cloud" id="cloudAuth">
+      <input id="apiKeyInput" class="mono" type="password" placeholder="Ollama API key (ollama.com/settings/keys)" />
+      <button id="apiKeyBtn" type="button">Enable</button>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal" hidden>
+    <div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="confirmAction">
+      <div class="sheet-badge" aria-hidden="true"></div>
+      <h2 id="confirmAction">Confirm action</h2>
+      <pre id="confirmDetail" class="detail"></pre>
+      <div class="sheet-actions">
+        <button id="confirmCancel" class="btn ghost" type="button">Cancel</button>
+        <button id="confirmOk" class="btn go" type="button">Run it</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings" class="settings-overlay" hidden>
+    <div class="settings-card">
+      <nav class="settings-nav">
+        <div class="settings-title">Settings</div>
+        <button class="nav-item active" data-pane="prompt" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+          System Prompt
+        </button>
+        <button class="nav-item" data-pane="pi" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+          Personal Intelligence
+        </button>
+        <button class="nav-item" data-pane="cloud" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          Ollama Cloud
+        </button>
+        <button class="nav-item" data-pane="siri" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          Siri Guide
+        </button>
+        <button class="nav-item" data-pane="themes" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          Themes
+        </button>
+        <button class="nav-item" data-pane="about" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          About
+        </button>
+        <button id="settingsClose" class="settings-done" type="button">Done</button>
+      </nav>
+      <div class="settings-body">
+        <section class="pane" data-pane="prompt">
+          <h3>System Prompt</h3>
+          <p class="hint">Define how Siri Agent behaves. This prompt is prepended to the system message in every chat to set the AI's persona, boundaries, and rules. It remains completely hidden from the chat transcript.</p>
+          <textarea id="sysPrompt" class="settings-text" placeholder="You are a helpful assistant…"></textarea>
+          <button class="save-btn" data-save type="button">Save</button>
+        </section>
+        <section class="pane" data-pane="pi" hidden>
+          <h3>Personal Intelligence</h3>
+          <p class="hint">Teach the agent about you. Add your name, preferences, location, or work details here. The agent reads this in every chat to personalize its answers without needing to be reminded. (The agent cannot edit this automatically).</p>
+          <textarea id="piText" class="settings-text" placeholder="I live in… I work as… I prefer…"></textarea>
+          <button class="save-btn" data-save type="button">Save</button>
+        </section>
+        <section class="pane" data-pane="cloud" hidden>
+          <h3>Ollama Cloud</h3>
+          <p class="hint">Connect to Ollama Cloud to access massive models without draining your Mac's battery.<br/><br/>Note: This sends your prompts over the internet. You can get an API key at <code>ollama.com/settings/keys</code>.</p>
+          <div id="cloudStatus" class="status-line"></div>
+          <input id="settingsApiKey" class="settings-input mono" type="password" placeholder="Ollama API key" />
+          <div class="btn-row">
+            <button id="settingsCloudSave" class="save-btn" type="button">Save key</button>
+            <button id="settingsCloudClear" class="ghost-btn" type="button">Remove</button>
+          </div>
+          <h3 style="margin-top: 32px;">Run Local Models</h3>
+          <p class="hint">Prefer complete privacy? You can run smaller models entirely on your Mac's hardware.</p>
+          <ul class="guide-list">
+            <li><b>1. Open Terminal:</b> Press Cmd + Space, type "Terminal" and hit Enter.</li>
+            <li><b>2. Pull a model:</b> Type <code>ollama run llama3.1</code> (or <code>gemma2</code>, <code>mistral</code>) and hit Enter.</li>
+            <li><b>3. Restart:</b> Once downloaded, the model will automatically appear in your model menu as a local model.</li>
+          </ul>
+        </section>
+        <section class="pane" data-pane="siri" hidden>
+          <h3>Siri Features</h3>
+          <p class="hint">Siri Agent hooks deeply into macOS using AppleScript, allowing it to automate tasks and control your system directly. High-risk actions will always prompt for your confirmation.</p>
+          <ul class="guide-list feature-list">
+            <li>💻 <b>System &amp; Apps</b>: Open/quit apps, toggle Dark Mode, control volume, check battery, run raw AppleScript.</li>
+            <li>✉️ <b>Communications</b>: Send iMessages, start FaceTime calls, and draft emails (never auto-sent).</li>
+            <li>🎵 <b>Media</b>: Control playback, check what's playing, and search your Apple Music library.</li>
+            <li>🌍 <b>Web &amp; Navigation</b>: Open websites, search Google/YouTube, and get Maps directions.</li>
+            <li>📝 <b>Productivity</b>: Create Reminders, dictate text, and extract text from files.</li>
+          </ul>
+          <p class="hint">🔒 macOS will ask for permissions (Automation, Accessibility, Microphone) when the agent first attempts these actions. If you miss the prompt, enable them in System Settings → Privacy &amp; Security.</p>
+        </section>
+        <section class="pane" data-pane="themes" hidden>
+          <h3>Themes</h3>
+          <p class="hint">Pick a preset, or build a glass theme from any photo.</p>
+          <div id="presetRow" class="preset-row"></div>
+          <div class="btn-row">
+            <label class="save-btn" for="themeImage">Use a photo…</label>
+            <input id="themeImage" type="file" accept="image/*" hidden />
+            <button id="themeReset" class="ghost-btn" type="button">Reset</button>
+          </div>
+        </section>
+        <section class="pane" data-pane="about" hidden>
+          <h3 style="margin-bottom: 2px;">Siri Agent <span class="about-ver">v0.1.0</span></h3>
+          <p class="hint">A fully native, local-first macOS assistant powered by Ollama and LangGraph. Designed to give you ultimate privacy and control over your AI.</p>
+          <p class="hint" style="margin-top: 16px;">🔒 <b>Privacy First:</b> No Docker, no telemetry, and no forced cloud APIs. Your entire chat history, memory vector store, and settings are securely stored locally on this Mac in your Application Support folder.</p>
+          <div class="btn-row" style="margin-top: 24px;">
+            <button id="clearAllChatsBtn" class="save-btn" type="button" style="background: var(--red, #ff3b30); color: #fff;">Clear all chats</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <template id="welcomeTpl">
+    <div id="welcome">
+      <div class="orb-wrapper" aria-hidden="true">
+        <img src="siri_orb.gif" class="orb" alt="Siri Agent" />
+      </div>
+      <h1>What can I do for you?</h1>
+      <p>Ask anything, or tell me to act on your Mac. Running locally on your chosen model.</p>
+    </div>
+  </template>
+
+  <script src="js/marked.min.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

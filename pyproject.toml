@@ -1,0 +1,93 @@
+[project]
+name = "siri-agent"
+version = "0.1.0"
+description = "Native macOS assistant: streaming Ollama chat + a Siri-style action layer."
+requires-python = ">=3.11"
+dependencies = [
+    "pywebview==6.2.1",
+    "websockets==15.0.1",
+    "langgraph==1.2.8",
+    "langgraph-checkpoint-sqlite==3.1.0",
+    "langchain-ollama==1.1.0",
+    "langchain-mcp-adapters==0.3.0",
+    "ollama==0.6.2",
+    "pyobjc-framework-Vision==12.2.1",
+    "pyobjc-framework-Quartz==12.2.1",
+    "pillow==12.3.0",
+    "ddgs==9.14.4",
+    "matplotlib==3.11.0",
+    "pandas==3.0.3",
+    "faster-whisper==1.2.1",
+    "edge-tts==7.2.8",
+    "pypdf==6.14.2",
+    "python-docx==1.2.0",
+    "openpyxl==3.1.5",
+    "python-pptx==1.0.2",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+# ─────────────────────────── Briefcase packaging (Phase 12) ───────────────────────────
+[tool.briefcase]
+project_name = "Siri Agent"
+bundle = "com.siriagent"
+version = "0.1.0"
+url = "https://github.com/anmolthegreat/siri-agent"
+license.file = "LICENSE"
+author = "Anmol"
+author_email = "anmolthegreat117@gmail.com"
+
+# App name is "app" so it matches the source module (app/__main__.py is the entry point).
+[tool.briefcase.app.app]
+formal_name = "Siri Agent"
+description = "A native macOS assistant: local Ollama chat, memory, and a Siri-style action layer."
+sources = ["app"]
+icon = "resources/icon"
+requires = [
+    # proxy_tools (a pywebview dep) is source-only; Briefcase installs binary-only, so pre-build its wheel.
+    "/Users/anmol117/siri-agent/wheels/proxy_tools-0.1.0-py3-none-any.whl",
+    "pywebview==6.2.1",
+    "websockets==15.0.1",
+    "langgraph==1.2.8",
+    "langgraph-checkpoint-sqlite==3.1.0",
+    "langchain-ollama==1.1.0",
+    "langchain-mcp-adapters==0.3.0",
+    "ollama==0.6.2",
+    "pyobjc-framework-Vision==12.2.1",
+    "pyobjc-framework-Quartz==12.2.1",
+    "pillow==12.3.0",
+    "ddgs==9.14.4",
+    "matplotlib==3.11.0",
+    "pandas==3.0.3",
+    "faster-whisper==1.2.1",
+    "edge-tts==7.2.8",
+    "pypdf==6.14.2",
+    "python-docx==1.2.0",
+    "openpyxl==3.1.5",
+    "python-pptx==1.0.2",
+]
+
+[tool.briefcase.app.app.macOS]
+# arm64-only: most binary deps (ctranslate2, av, numpy) lack universal2 wheels, so a fat build fails.
+universal_build = false
+# onnxruntime (via faster-whisper) only ships arm64 wheels for macOS 13+; raise the floor so pip finds them.
+min_os_version = "13.0"
+
+# NO App Sandbox — it blocks the Siri layer (AppleScript control of other apps, osascript,
+# screencapture, and the restricted-subprocess sandbox). We ship a hardened-runtime app for
+# Developer-ID distribution instead (spec §12: document the tradeoff, minimum viable set).
+entitlement."com.apple.security.cs.allow-jit" = true
+entitlement."com.apple.security.cs.allow-unsigned-executable-memory" = true
+entitlement."com.apple.security.cs.disable-library-validation" = true
+entitlement."com.apple.security.automation.apple-events" = true
+entitlement."com.apple.security.device.audio-input" = true
+
+# TCC usage strings — without these, macOS silently denies the request.
+info."NSMicrophoneUsageDescription" = "Siri Agent transcribes your voice to text locally with Whisper."
+info."NSAppleEventsUsageDescription" = "Siri Agent controls apps on your Mac — volume, Messages, Reminders, and more — when you ask it to."
+info."NSPhotoLibraryUsageDescription" = "Siri Agent can open Photos when you ask it to find images."
