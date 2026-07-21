@@ -10,6 +10,10 @@
 
 ---
 
+https://github.com/user-attachments/assets/7c6cfadd-d55c-45dc-a2f6-981c08a0ba13
+
+---
+
 SiriGPT v2 is a desktop assistant for macOS. It streams chat from a local (or cloud) model, remembers
 things across conversations, understands files/images/voice, searches the web, runs code and draws charts —
 and, through a Siri-style action layer, actually **controls your Mac** with AppleScript (volume, Messages,
